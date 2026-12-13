@@ -203,6 +203,8 @@ export default function Learn() {
             isFavorite={isFavorite(currentWord.id)}
             onToggleFavorite={toggleFavorite}
             progressStatus={currentWordProgress?.status}
+            onSwipeKnown={markKnownAndNext}
+            onSwipePractice={markPracticeAndNext}
           />
 
           {/* Primary one-handed mobile + desktop learning actions directly below card */}

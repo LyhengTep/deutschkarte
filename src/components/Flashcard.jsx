@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { Heart, Volume2, RotateCw } from 'lucide-react';
 import WordDetails from './WordDetails.jsx';
 import { isSpeechSupported, speakGerman } from '../utils/speech.js';
@@ -21,9 +22,13 @@ export default function Flashcard({
   isFavorite = false,
   onToggleFavorite,
   progressStatus,
+  onSwipeKnown,
+  onSwipePractice,
 }) {
   if (!word) return null;
 
+  const swipeStart = useRef(null);
+  const suppressClickUntil = useRef(0);
   const canSpeak = isSpeechSupported();
   const germanDisplay =
     word.type === 'noun' ? `${word.article} ${word.word}` : word.word;
@@ -31,19 +36,58 @@ export default function Flashcard({
   const frontMain = direction === 'de-en' ? word.word : word.english;
   const backMain = direction === 'de-en' ? word.english : germanDisplay;
 
+  const handlePointerDown = (event) => {
+    if (event.pointerType !== 'touch' || event.target.closest('button')) return;
+    swipeStart.current = { x: event.clientX, y: event.clientY };
+  };
+
+  const handlePointerUp = (event) => {
+    if (!swipeStart.current) return;
+
+    const start = swipeStart.current;
+    swipeStart.current = null;
+    const deltaX = event.clientX - start.x;
+    const deltaY = event.clientY - start.y;
+
+    if (Math.abs(deltaX) < 70 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) return;
+
+    suppressClickUntil.current = Date.now() + 500;
+    if (deltaX > 0) {
+      onSwipeKnown?.();
+    } else {
+      onSwipePractice?.();
+    }
+  };
+
+  const handleCardClick = (event) => {
+    if (Date.now() < suppressClickUntil.current) {
+      event.preventDefault();
+      event.stopPropagation();
+      suppressClickUntil.current = 0;
+      return;
+    }
+    onFlip();
+  };
+
   return (
     <div className="perspective-1000 w-full max-w-[650px] mx-auto">
       <div
         role="button"
         tabIndex={0}
-        onClick={onFlip}
+        onClick={handleCardClick}
+        onPointerDown={handlePointerDown}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={() => {
+          swipeStart.current = null;
+        }}
         onKeyDown={(e) => {
           if (e.key === ' ' || e.key === 'Enter') {
             e.preventDefault();
             onFlip();
           }
         }}
-        aria-label={flipped ? 'Flashcard back. Press to flip to front.' : 'Flashcard front. Press to reveal answer.'}
+        aria-label={`${flipped ? 'Flashcard back. Press to flip to front.' : 'Flashcard front. Press to reveal answer.'} Swipe right to mark known, or left to practice.`}
+        style={{ touchAction: 'pan-y pinch-zoom' }}
         className={`preserve-3d flip-transition grid w-full cursor-pointer grid-cols-1 grid-rows-1 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
           flipped ? 'rotate-y-180' : ''
         }`}
@@ -125,7 +169,7 @@ export default function Flashcard({
           {/* Bottom hint */}
           <div className="flex items-center justify-center gap-1.5 text-xs font-medium text-ink-muted">
             <RotateCw className="h-3.5 w-3.5" />
-            <span>Tap card or press Space to flip</span>
+            <span>Tap to flip · Swipe right: Known · left: Practice</span>
           </div>
         </div>
 
