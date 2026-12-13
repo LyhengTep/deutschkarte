@@ -67,36 +67,60 @@ export default function Flashcard({
     ) {
       return;
     }
-    swipeStart.current = { x: event.clientX, y: event.clientY };
+    swipeStart.current = {
+      x: event.clientX,
+      y: event.clientY,
+      axis: null,
+    };
   };
 
   const handlePointerMove = (event) => {
     if (!swipeStart.current) return;
 
-    const deltaX = event.clientX - swipeStart.current.x;
-    const deltaY = event.clientY - swipeStart.current.y;
-    if (Math.abs(deltaY) > 12 && Math.abs(deltaY) > Math.abs(deltaX)) {
-      swipeStart.current = null;
-      setSwipeOffset(0);
-      setIsDragging(false);
-      return;
+    const gesture = swipeStart.current;
+    const deltaX = event.clientX - gesture.x;
+    const deltaY = event.clientY - gesture.y;
+    const distanceX = Math.abs(deltaX);
+    const distanceY = Math.abs(deltaY);
+
+    if (!gesture.axis && Math.max(distanceX, distanceY) >= 10) {
+      if (distanceX >= distanceY * 0.8) {
+        gesture.axis = 'horizontal';
+        event.currentTarget.setPointerCapture(event.pointerId);
+      } else if (distanceY >= distanceX * 1.35) {
+        swipeStart.current = null;
+        return;
+      }
     }
 
-    if (Math.abs(deltaX) > 5) {
-      setIsDragging(true);
-      setSwipeOffset(deltaX);
+    if (gesture.axis !== 'horizontal') return;
+
+    if (event.cancelable) {
+      event.preventDefault();
     }
+
+    setIsDragging(true);
+    setSwipeOffset(deltaX);
+  };
+
+  const resetSwipe = () => {
+    swipeStart.current = null;
+    setSwipeOffset(0);
+    setIsDragging(false);
   };
 
   const handlePointerUp = (event) => {
     if (!swipeStart.current) return;
 
-    const start = swipeStart.current;
+    const gesture = swipeStart.current;
     swipeStart.current = null;
-    const deltaX = event.clientX - start.x;
-    const deltaY = event.clientY - start.y;
+    const deltaX = event.clientX - gesture.x;
+    const deltaY = event.clientY - gesture.y;
+    const isHorizontal =
+      gesture.axis === 'horizontal' ||
+      (Math.abs(deltaX) >= 55 && Math.abs(deltaX) >= Math.abs(deltaY) * 0.8);
 
-    if (Math.abs(deltaX) < 70 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) {
+    if (!isHorizontal || Math.abs(deltaX) < 55) {
       setSwipeOffset(0);
       setIsDragging(false);
       return;
@@ -109,6 +133,7 @@ export default function Flashcard({
     suppressClickUntil.current = Date.now() + 600;
     swipeTimer.current = window.setTimeout(() => {
       swipeTimer.current = null;
+      swipeStart.current = null;
       setSwipeOffset(0);
       setCommittedDirection(0);
       if (swipeDirection > 0) {
@@ -146,11 +171,7 @@ export default function Flashcard({
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
-          onPointerCancel={() => {
-            swipeStart.current = null;
-            setSwipeOffset(0);
-            setIsDragging(false);
-          }}
+          onPointerCancel={resetSwipe}
           onKeyDown={(e) => {
             if (e.key === ' ' || e.key === 'Enter') {
               e.preventDefault();
