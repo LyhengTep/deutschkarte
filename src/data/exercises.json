@@ -1,0 +1,259 @@
+{
+  "sprachbausteine": [
+    {
+      "id": "sb_01",
+      "sentence": "Ich interessiere mich ___ einen Intensivkurs für Deutsch B1.",
+      "options": ["für", "mit", "über", "bei"],
+      "correct": "für",
+      "explanation": "The reflexive verb 'sich interessieren' always takes the preposition 'für' + accusative."
+    },
+    {
+      "id": "sb_02",
+      "sentence": "Wir freuen uns schon sehr ___ unseren Urlaub an der Ostsee.",
+      "options": ["auf", "an", "bei", "nach"],
+      "correct": "auf",
+      "explanation": "'sich freuen auf' (+ accusative) expresses looking forward to a future event."
+    },
+    {
+      "id": "sb_03",
+      "sentence": "Er hat sich gestern bei seiner Chefin ___ die Verspätung entschuldigt.",
+      "options": ["für", "über", "mit", "gegen"],
+      "correct": "für",
+      "explanation": "'sich entschuldigen für' (+ accusative) is used to apologize for something."
+    },
+    {
+      "id": "sb_04",
+      "sentence": "Ich konnte gestern nicht kommen, ___ ich noch lange arbeiten musste.",
+      "options": ["weil", "deshalb", "trotzdem", "obwohl"],
+      "correct": "weil",
+      "explanation": "'weil' introduces a subordinate clause (verb at the end) giving a reason."
+    },
+    {
+      "id": "sb_05",
+      "sentence": "Der Zug hatte Verspätung, ___ habe ich meinen Anschluss leider verpasst.",
+      "options": ["deshalb", "weil", "obwohl", "damit"],
+      "correct": "deshalb",
+      "explanation": "'deshalb' (therefore) connects main clauses and triggers inversion (verb in position 2)."
+    },
+    {
+      "id": "sb_06",
+      "sentence": "___ es stark geregnet hat, sind wir im Park spazieren gegangen.",
+      "options": ["Obwohl", "Weil", "Deshalb", "Denn"],
+      "correct": "Obwohl",
+      "explanation": "'Obwohl' (although) expresses a contrast/concession with the verb at the end of the clause."
+    },
+    {
+      "id": "sb_07",
+      "sentence": "Sie bewirbt sich ___ eine Stelle als Projektmanagerin in Hamburg.",
+      "options": ["um", "für", "auf", "an"],
+      "correct": "um",
+      "explanation": "'sich bewerben um' (+ accusative) is the standard verb-preposition pair for applying for a job."
+    },
+    {
+      "id": "sb_08",
+      "sentence": "Vielen Dank, dass Sie sich um die Organisation ___ haben.",
+      "options": ["gekümmert", "gesorgt", "gehalten", "gemacht"],
+      "correct": "gekümmert",
+      "explanation": "'sich kümmern um' means to take care of; its Partizip II is 'gekümmert'."
+    },
+    {
+      "id": "sb_09",
+      "sentence": "Ich lerne jeden Tag zwanzig Minuten, ___ ich die Prüfung sicher bestehe.",
+      "options": ["damit", "weil", "obwohl", "als"],
+      "correct": "damit",
+      "explanation": "'damit' (so that) introduces a purpose clause when the subject or intention is emphasized."
+    },
+    {
+      "id": "sb_10",
+      "sentence": "Der Preis für das Hotelzimmer hängt ___ der Saison ab.",
+      "options": ["von", "an", "auf", "mit"],
+      "correct": "von",
+      "explanation": "'abhängen von' (+ dative) means 'to depend on'."
+    },
+    {
+      "id": "sb_11",
+      "sentence": "Alle Kursteilnehmer haben aktiv ___ der Diskussion teilgenommen.",
+      "options": ["an", "in", "bei", "zu"],
+      "correct": "an",
+      "explanation": "'teilnehmen an' (+ dative) means 'to participate in'."
+    },
+    {
+      "id": "sb_12",
+      "sentence": "Ich erinnere mich noch gut ___ meinen ersten Tag in Deutschland.",
+      "options": ["an", "über", "von", "auf"],
+      "correct": "an",
+      "explanation": "'sich erinnern an' (+ accusative) means 'to remember'."
+    }
+  ],
+  "lesen": [
+    {
+      "id": "lesen_01",
+      "title": "Neue Öffnungszeiten der Stadtbibliothek",
+      "text": "Liebe Leserinnen und Leser, ab dem 1. Mai ändert die Stadtbibliothek ihre Öffnungszeiten. Montags bis freitags sind wir nun von 9:00 bis 19:00 Uhr für Sie da. Samstags öffnen wir von 10:00 bis 14:00 Uhr. Bitte beachten Sie, dass Sie ausgeliehene Bücher ab sofort auch außerhalb der Öffnungszeiten an unserer Rückgabebox neben dem Haupteingang zurückgeben können.",
+      "question": "Wann kann man Bücher zurückgeben?",
+      "options": [
+        "Jederzeit über die Rückgabebox neben dem Haupteingang",
+        "Nur montags bis freitags bis 19:00 Uhr",
+        "Ausschließlich am Samstagvormittag",
+        "Nur nach vorheriger telefonischer Anmeldung"
+      ],
+      "correct": "Jederzeit über die Rückgabebox neben dem Haupteingang",
+      "explanation": "The notice states that borrowed books can now also be returned outside opening hours via the return box next to the main entrance."
+    },
+    {
+      "id": "lesen_02",
+      "title": "Wohnungsanzeige: Helle 2-Zimmer-Wohnung",
+      "text": "Zu vermieten ab 1. Juni: Gemütliche 2-Zimmer-Wohnung im 3. Stock (ohne Aufzug) in ruhiger Seitenstraße. Die Kaltmiete beträgt 680 Euro, die Nebenkosten liegen bei 140 Euro. Ein Kellerraum gehört zur Wohnung, Haustiere sind nach Absprache erlaubt. Die U-Bahn-Station erreicht man in fünf Minuten zu Fuß.",
+      "question": "Wie hoch ist die gesamte monatliche Miete inklusive Nebenkosten?",
+      "options": ["820 Euro", "680 Euro", "540 Euro", "920 Euro"],
+      "correct": "820 Euro",
+      "explanation": "Kaltmiete (680 €) + Nebenkosten (140 €) = 820 € Warmmiete per month."
+    },
+    {
+      "id": "lesen_03",
+      "title": "Betriebsausflug am Freitag",
+      "text": "Liebe Kolleginnen und Kollegen, unser diesjähriger Betriebsausflug findet am kommenden Freitag statt. Wir treffen uns um 8:30 Uhr am Hauptbahnhof vor Gleis 2 und fahren gemeinsam mit dem Regionalzug in den Schwarzwald. Bitte denken Sie an feste Schuhe und eine Regenjacke, da wir am Nachmittag eine zweistündige Wanderung planen. Das Mittagessen übernimmt die Firma.",
+      "question": "Was müssen die Mitarbeiter selbst mitbringen?",
+      "options": [
+        "Feste Schuhe und eine Regenjacke",
+        "Geld für das gemeinsame Mittagessen",
+        "Eine eigene Fahrkarte für den Regionalzug",
+        "Einen Laptop für die Besprechung"
+      ],
+      "correct": "Feste Schuhe und eine Regenjacke",
+      "explanation": "The email asks employees to remember sturdy shoes and a rain jacket for the afternoon hike, while the company covers lunch."
+    },
+    {
+      "id": "lesen_04",
+      "title": "Umweltinitiative im Viertel",
+      "text": "Am Samstag organisiert der Nachbarschaftsverein eine Aufräumaktion im Stadtpark. Ziel ist es, Plastikmüll zu sammeln und die Grünflächen sauber zu halten. Handschuhe und Müllsäcke werden kostenlos am Eingang verteilt. Im Anschluss gibt es für alle Helferinnen und Helfer Kaffee und selbstgebackenen Kuchen.",
+      "question": "Was wird den Teilnehmern kostenlos zur Verfügung gestellt?",
+      "options": [
+        "Handschuhe und Müllsäcke",
+        "Fahrräder für den Park",
+        "Neue Pflanzen und Bäume",
+        "Werkzeuge für Gartenarbeit"
+      ],
+      "correct": "Handschuhe und Müllsäcke",
+      "explanation": "Gloves (Handschuhe) and trash bags (Müllsäcke) are handed out for free at the entrance."
+    }
+  ],
+  "hoeren": [
+    {
+      "id": "hoeren_01",
+      "context": "Telefonansage – Arztpraxis Dr. Weber",
+      "transcript": "Guten Tag, Sie sind verbunden mit der Gemeinschaftspraxis Dr. Weber und Dr. Klein. Unsere Sprechstunden sind montags bis donnerstags von 8 bis 12 Uhr und von 14 bis 17 Uhr. Am Freitagnachmittag bleibt die Praxis geschlossen. In dringenden Notfällen wenden Sie sich bitte an den ärztlichen Bereitschaftsdienst unter 116 117.",
+      "question": "Wann ist die Praxis am Freitag geöffnet?",
+      "options": [
+        "Nur am Vormittag von 8 bis 12 Uhr",
+        "Den ganzen Tag bis 17 Uhr",
+        "Nur am Nachmittag ab 14 Uhr",
+        "Freitags ist die Praxis komplett geschlossen"
+      ],
+      "correct": "Nur am Vormittag von 8 bis 12 Uhr",
+      "explanation": "The announcement says regular hours are 8–12 and 14–17, and only Friday afternoon is closed."
+    },
+    {
+      "id": "hoeren_02",
+      "context": "Durchsage am Bahnhof",
+      "transcript": "Achtung, Gleis 7: Der ICE 574 nach Frankfurt am Main hat heute wegen einer Signalstörung voraussichtlich 25 Minuten Verspätung. Reisende mit Anschluss in Richtung Mannheim werden gebeten, auf die aktuellen Hinweise im Zug zu achten.",
+      "question": "Warum hat der ICE 574 Verspätung?",
+      "options": [
+        "Wegen einer Signalstörung",
+        "Wegen Bauarbeiten auf Gleis 7",
+        "Wegen schlechten Wetters",
+        "Wegen eines Lokführerstreiks"
+      ],
+      "correct": "Wegen einer Signalstörung",
+      "explanation": "The station announcement states the delay is due to a signal fault ('wegen einer Signalstörung')."
+    },
+    {
+      "id": "hoeren_03",
+      "context": "Alltagsgespräch – Einkaufen",
+      "transcript": "Entschuldigung, ich habe diese Jacke letzte Woche hier gekauft, aber der Reißverschluss klemmt. Kann ich sie umtauschen? – Natürlich, haben Sie den Kassenbon dabei? – Ja, hier bitte. – Kein Problem, wir haben die Jacke noch einmal in Ihrer Größe auf Lager.",
+      "question": "Warum möchte die Kundin die Jacke umtauschen?",
+      "options": [
+        "Der Reißverschluss funktioniert nicht richtig",
+        "Die Farbe gefällt ihr nicht mehr",
+        "Die Jacke war im Angebot zu teuer",
+        "Sie hat die falsche Größe für ihren Mann gekauft"
+      ],
+      "correct": "Der Reißverschluss funktioniert nicht richtig",
+      "explanation": "She says 'der Reißverschluss klemmt' (the zipper is stuck)."
+    }
+  ],
+  "schreiben": [
+    {
+      "id": "schreiben_01",
+      "type": "Formal Email – Complaint",
+      "prompt": "Sie haben online ein neues Tablet bestellt, aber bei der Lieferung fehlt das Ladekabel. Schreiben Sie eine formelle E-Mail an den Kundenservice.",
+      "checklist": [
+        "Anrede: Sehr geehrte Damen und Herren,",
+        "Grund des Schreibens nennen (Bestellnummer & fehlendes Kabel)",
+        "Bitte um Nachlieferung innerhalb einer Frist",
+        "Höfliche Schlussformel: Mit freundlichen Grüßen"
+      ],
+      "sampleExpressions": [
+        "Ich schreibe Ihnen, weil bei meiner Bestellung etwas fehlt.",
+        "Könnten Sie mir bitte das fehlende Ladekabel kostenlos nachliefern?",
+        "Bitte geben Sie mir bis Freitag Bescheid.",
+        "Vielen Dank im Voraus für Ihre Hilfe."
+      ]
+    },
+    {
+      "id": "schreiben_02",
+      "type": "Informal Email – Invitation & Planning",
+      "prompt": "Sie sind in eine neue Wohnung umgezogen und möchten Ihre Freundin/Ihren Freund zur Einweihungsfeier einladen.",
+      "checklist": [
+        "Lockere Anrede: Liebe/r ...",
+        "Von der neuen Wohnung berichten",
+        "Datum, Uhrzeit und Adresse nennen",
+        "Fragen, ob er/sie kommen kann und etwas mitbringen möchte"
+      ],
+      "sampleExpressions": [
+        "Ich wollte dir nur kurz schreiben, dass wir endlich umgezogen sind.",
+        "Ich lade dich herzlich zu meiner Einweihungsfeier am Samstag ein.",
+        "Sag mir bitte bald Bescheid, ob du Zeit hast!",
+        "Liebe Grüße"
+      ]
+    }
+  ],
+  "sprechen": [
+    {
+      "id": "sprechen_01",
+      "part": "Teil 1: Gemeinsam etwas planen",
+      "prompt": "Ihr Sprachkurs ist bald zu Ende. Sie möchten gemeinsam mit Ihrer Partnerin / Ihrem Partner eine Abschiedsfeier für die Klasse organisieren.",
+      "points": [
+        "Wann und wo soll die Feier stattfinden?",
+        "Wer kauft Essen und Getränke ein?",
+        "Welches Geschenk bekommt die Lehrerin / der Lehrer?",
+        "Wie informieren wir alle Teilnehmer?"
+      ],
+      "usefulPhrases": [
+        "Ich schlage vor, dass wir ...",
+        "Wann passt es dir am besten?",
+        "Wer kümmert sich um die Getränke?",
+        "Ich kann gerne den Kuchen übernehmen.",
+        "Das ist eine ausgezeichnete Idee!"
+      ]
+    },
+    {
+      "id": "sprechen_02",
+      "part": "Teil 2: Ein Thema präsentieren",
+      "prompt": "Thema: 'Sollte man in der Stadt lieber mit dem Fahrrad oder mit dem Auto fahren?' Stellen Sie Vor- und Nachteile vor und nennen Sie Ihre eigene Meinung.",
+      "points": [
+        "Eigene Erfahrungen beschreiben",
+        "Vorteile und Nachteile vergleichen",
+        "Situation im Heimatland kurz erwähnen",
+        "Eigene Meinung klar begründen"
+      ],
+      "usefulPhrases": [
+        "Ich möchte ein Thema vorstellen.",
+        "Einerseits ..., andererseits ...",
+        "In meinem Heimatland ist es üblich, dass ...",
+        "Meiner Meinung nach ...",
+        "Zusammenfassend lässt sich sagen, dass ..."
+      ]
+    }
+  ]
+}
