@@ -1,5 +1,5 @@
-import { useRef } from 'react';
-import { Heart, Volume2, RotateCw } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Check, Heart, Volume2, RotateCw } from 'lucide-react';
 import WordDetails from './WordDetails.jsx';
 import { isSpeechSupported, speakGerman } from '../utils/speech.js';
 
@@ -25,10 +25,33 @@ export default function Flashcard({
   onSwipeKnown,
   onSwipePractice,
 }) {
+  const swipeStart = useRef(null);
+  const swipeTimer = useRef(null);
+  const suppressClickUntil = useRef(0);
+  const [swipeOffset, setSwipeOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const [committedDirection, setCommittedDirection] = useState(0);
+
+  useEffect(() => {
+    swipeStart.current = null;
+    if (swipeTimer.current) {
+      window.clearTimeout(swipeTimer.current);
+      swipeTimer.current = null;
+    }
+    setSwipeOffset(0);
+    setIsDragging(false);
+    setCommittedDirection(0);
+  }, [word?.id]);
+
+  useEffect(
+    () => () => {
+      if (swipeTimer.current) window.clearTimeout(swipeTimer.current);
+    },
+    []
+  );
+
   if (!word) return null;
 
-  const swipeStart = useRef(null);
-  const suppressClickUntil = useRef(0);
   const canSpeak = isSpeechSupported();
   const germanDisplay =
     word.type === 'noun' ? `${word.article} ${word.word}` : word.word;
@@ -37,8 +60,32 @@ export default function Flashcard({
   const backMain = direction === 'de-en' ? word.english : germanDisplay;
 
   const handlePointerDown = (event) => {
-    if (event.pointerType !== 'touch' || event.target.closest('button')) return;
+    if (
+      event.pointerType !== 'touch' ||
+      event.target.closest('button') ||
+      swipeTimer.current
+    ) {
+      return;
+    }
     swipeStart.current = { x: event.clientX, y: event.clientY };
+  };
+
+  const handlePointerMove = (event) => {
+    if (!swipeStart.current) return;
+
+    const deltaX = event.clientX - swipeStart.current.x;
+    const deltaY = event.clientY - swipeStart.current.y;
+    if (Math.abs(deltaY) > 12 && Math.abs(deltaY) > Math.abs(deltaX)) {
+      swipeStart.current = null;
+      setSwipeOffset(0);
+      setIsDragging(false);
+      return;
+    }
+
+    if (Math.abs(deltaX) > 5) {
+      setIsDragging(true);
+      setSwipeOffset(deltaX);
+    }
   };
 
   const handlePointerUp = (event) => {
@@ -49,14 +96,27 @@ export default function Flashcard({
     const deltaX = event.clientX - start.x;
     const deltaY = event.clientY - start.y;
 
-    if (Math.abs(deltaX) < 70 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) return;
-
-    suppressClickUntil.current = Date.now() + 500;
-    if (deltaX > 0) {
-      onSwipeKnown?.();
-    } else {
-      onSwipePractice?.();
+    if (Math.abs(deltaX) < 70 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) {
+      setSwipeOffset(0);
+      setIsDragging(false);
+      return;
     }
+
+    const swipeDirection = deltaX > 0 ? 1 : -1;
+    setIsDragging(false);
+    setCommittedDirection(swipeDirection);
+    setSwipeOffset(swipeDirection * (window.innerWidth + 100));
+    suppressClickUntil.current = Date.now() + 600;
+    swipeTimer.current = window.setTimeout(() => {
+      swipeTimer.current = null;
+      setSwipeOffset(0);
+      setCommittedDirection(0);
+      if (swipeDirection > 0) {
+        onSwipeKnown?.();
+      } else {
+        onSwipePractice?.();
+      }
+    }, 260);
   };
 
   const handleCardClick = (event) => {
@@ -72,26 +132,37 @@ export default function Flashcard({
   return (
     <div className="perspective-1000 w-full max-w-[650px] mx-auto">
       <div
-        role="button"
-        tabIndex={0}
-        onClick={handleCardClick}
-        onPointerDown={handlePointerDown}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={() => {
-          swipeStart.current = null;
+        className="relative"
+        style={{
+          transform: `translate3d(${swipeOffset}px, 0, 0) rotate(${swipeOffset * 0.035}deg)`,
+          transition: isDragging ? 'none' : 'transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1)',
+          willChange: swipeOffset ? 'transform' : undefined,
         }}
-        onKeyDown={(e) => {
-          if (e.key === ' ' || e.key === 'Enter') {
-            e.preventDefault();
-            onFlip();
-          }
-        }}
-        aria-label={`${flipped ? 'Flashcard back. Press to flip to front.' : 'Flashcard front. Press to reveal answer.'} Swipe right to mark known, or left to practice.`}
-        style={{ touchAction: 'pan-y pinch-zoom' }}
-        className={`preserve-3d flip-transition grid w-full cursor-pointer grid-cols-1 grid-rows-1 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
-          flipped ? 'rotate-y-180' : ''
-        }`}
       >
+        <div
+          role="button"
+          tabIndex={0}
+          onClick={handleCardClick}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={() => {
+            swipeStart.current = null;
+            setSwipeOffset(0);
+            setIsDragging(false);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === ' ' || e.key === 'Enter') {
+              e.preventDefault();
+              onFlip();
+            }
+          }}
+          aria-label={`${flipped ? 'Flashcard back. Press to flip to front.' : 'Flashcard front. Press to reveal answer.'} Swipe right to mark known, or left to practice.`}
+          style={{ touchAction: 'pan-y pinch-zoom' }}
+          className={`preserve-3d flip-transition grid w-full cursor-pointer grid-cols-1 grid-rows-1 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
+            flipped ? 'rotate-y-180' : ''
+          }`}
+        >
         {/* FRONT FACE */}
         <div className="backface-hidden col-start-1 row-start-1 flex min-h-[280px] sm:min-h-[320px] flex-col justify-between rounded-2xl border border-surface-border bg-surface p-5 sm:p-7 shadow-card transition-shadow hover:shadow-card-hover">
           {/* Top metadata row */}
@@ -227,9 +298,39 @@ export default function Flashcard({
 
           <div className="flex items-center justify-center gap-1.5 text-xs font-medium text-ink-muted">
             <RotateCw className="h-3.5 w-3.5" />
-            <span>Tap to flip back</span>
+            <span>Tap to flip back · Swipe → Known · ← Practice</span>
           </div>
         </div>
+        </div>
+        {swipeOffset !== 0 && (
+          <div
+            role="status"
+            aria-live="polite"
+            className={`pointer-events-none absolute inset-x-0 top-5 z-20 flex px-5 ${
+              swipeOffset > 0 ? 'justify-end' : 'justify-start'
+            }`}
+          >
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-xl border-2 px-3 py-2 text-sm font-extrabold uppercase tracking-wide shadow-lg ${
+                swipeOffset > 0
+                  ? 'border-emerald-500 bg-emerald-50/95 text-emerald-800'
+                  : 'border-amber-500 bg-amber-50/95 text-amber-900'
+              }`}
+              style={{ opacity: Math.min(Math.abs(swipeOffset) / 70, 1) }}
+            >
+              {committedDirection ? (
+                <>
+                  {swipeOffset > 0 ? 'Marked Known' : 'Need Practice'}
+                  <Check aria-hidden="true" className="h-4 w-4" />
+                </>
+              ) : swipeOffset > 0 ? (
+                '→ Known'
+              ) : (
+                '← Need Practice'
+              )}
+            </span>
+          </div>
+        )}
       </div>
     </div>
   );
