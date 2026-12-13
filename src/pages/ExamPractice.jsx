@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import exercises from '../data/exercises.json';
 import { isSpeechSupported, speakGerman } from '../utils/speech.js';
+import SpeechVoiceHint from '../components/SpeechVoiceHint.jsx';
 
 const SKILLS = [
   { id: 'sprachbausteine', label: 'Sprachbausteine', icon: Puzzle },
@@ -45,6 +46,8 @@ export default function ExamPractice() {
           </span>
         </p>
       </div>
+
+      <SpeechVoiceHint />
 
       {/* Skill Tabs */}
       <div className="flex flex-wrap gap-2">

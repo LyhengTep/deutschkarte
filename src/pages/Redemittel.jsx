@@ -5,6 +5,7 @@ import { EXPRESSIONS } from '../data/vocabulary.js';
 import { REDEMITTEL_GROUPS } from '../data/categories.js';
 import { useFavorites } from '../hooks/useFavorites.js';
 import { isSpeechSupported, speakGerman } from '../utils/speech.js';
+import SpeechVoiceHint from '../components/SpeechVoiceHint.jsx';
 
 export default function Redemittel() {
   const [group, setGroup] = useState('all');
@@ -44,6 +45,8 @@ export default function Redemittel() {
           <span>Practice as Flashcards</span>
         </Link>
       </div>
+
+      <SpeechVoiceHint />
 
       {/* Search + Group Filter */}
       <div className="space-y-3 rounded-2xl border border-surface-border bg-surface p-4 shadow-card">

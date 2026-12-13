@@ -37,7 +37,9 @@ function cleanTextForSpeech(text) {
 
 function dispatchUtterance(text, voices) {
   const synth = window.speechSynthesis;
-  synth.cancel();
+  if (synth.speaking || synth.pending) {
+    synth.cancel();
+  }
 
   const utterance = new SpeechSynthesisUtterance(cleanTextForSpeech(text));
   const germanVoice = pickGermanVoice(voices);
@@ -57,28 +59,5 @@ export function speakGerman(text) {
   if (!isSpeechSupported() || !text) return;
 
   const synth = window.speechSynthesis;
-  const voices = synth.getVoices();
-
-  if (voices.length > 0) {
-    dispatchUtterance(text, voices);
-    return;
-  }
-
-  // Some browsers populate voices asynchronously on first use
-  let handled = false;
-  const onVoicesChanged = () => {
-    if (handled) return;
-    handled = true;
-    synth.removeEventListener?.('voiceschanged', onVoicesChanged);
-    dispatchUtterance(text, synth.getVoices());
-  };
-
-  synth.addEventListener?.('voiceschanged', onVoicesChanged);
-  setTimeout(() => {
-    if (!handled) {
-      handled = true;
-      synth.removeEventListener?.('voiceschanged', onVoicesChanged);
-      dispatchUtterance(text, synth.getVoices());
-    }
-  }, 250);
+  dispatchUtterance(text, synth.getVoices());
 }

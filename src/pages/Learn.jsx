@@ -12,6 +12,7 @@ import { CATEGORIES, WORD_TYPES } from '../data/categories.js';
 import { useVocabulary } from '../hooks/useVocabulary.js';
 import { useFavorites } from '../hooks/useFavorites.js';
 import Flashcard from '../components/Flashcard.jsx';
+import SpeechVoiceHint from '../components/SpeechVoiceHint.jsx';
 
 export default function Learn() {
   const [searchParams] = useSearchParams();
@@ -108,6 +109,8 @@ export default function Learn() {
           <span>{direction === 'de-en' ? 'German → English' : 'English → German'}</span>
         </button>
       </div>
+
+      <SpeechVoiceHint />
 
       {/* Filters */}
       <div className="rounded-2xl border border-surface-border bg-surface p-3.5 sm:p-4 shadow-card">
