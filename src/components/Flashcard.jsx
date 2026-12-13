@@ -67,40 +67,26 @@ export default function Flashcard({
     ) {
       return;
     }
+    event.currentTarget.setPointerCapture(event.pointerId);
     swipeStart.current = {
       x: event.clientX,
       y: event.clientY,
-      axis: null,
     };
   };
 
   const handlePointerMove = (event) => {
     if (!swipeStart.current) return;
 
-    const gesture = swipeStart.current;
-    const deltaX = event.clientX - gesture.x;
-    const deltaY = event.clientY - gesture.y;
-    const distanceX = Math.abs(deltaX);
-    const distanceY = Math.abs(deltaY);
-
-    if (!gesture.axis && Math.max(distanceX, distanceY) >= 10) {
-      if (distanceX >= distanceY * 0.8) {
-        gesture.axis = 'horizontal';
-        event.currentTarget.setPointerCapture(event.pointerId);
-      } else if (distanceY >= distanceX * 1.35) {
-        swipeStart.current = null;
-        return;
-      }
-    }
-
-    if (gesture.axis !== 'horizontal') return;
+    const deltaX = event.clientX - swipeStart.current.x;
 
     if (event.cancelable) {
       event.preventDefault();
     }
 
-    setIsDragging(true);
-    setSwipeOffset(deltaX);
+    if (Math.abs(deltaX) > 5) {
+      setIsDragging(true);
+      setSwipeOffset(deltaX);
+    }
   };
 
   const resetSwipe = () => {
@@ -117,12 +103,14 @@ export default function Flashcard({
     const deltaX = event.clientX - gesture.x;
     const deltaY = event.clientY - gesture.y;
     const isHorizontal =
-      gesture.axis === 'horizontal' ||
-      (Math.abs(deltaX) >= 55 && Math.abs(deltaX) >= Math.abs(deltaY) * 0.8);
+      Math.abs(deltaX) >= 55 && Math.abs(deltaX) >= Math.abs(deltaY) * 0.8;
 
-    if (!isHorizontal || Math.abs(deltaX) < 55) {
+    if (!isHorizontal) {
       setSwipeOffset(0);
       setIsDragging(false);
+      if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) > 10) {
+        suppressClickUntil.current = Date.now() + 600;
+      }
       return;
     }
 
@@ -179,7 +167,7 @@ export default function Flashcard({
             }
           }}
           aria-label={`${flipped ? 'Flashcard back. Press to flip to front.' : 'Flashcard front. Press to reveal answer.'} Swipe right to mark known, or left to practice.`}
-          style={{ touchAction: 'pan-y pinch-zoom' }}
+          style={{ touchAction: 'pinch-zoom' }}
           className={`preserve-3d flip-transition grid w-full cursor-pointer grid-cols-1 grid-rows-1 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
             flipped ? 'rotate-y-180' : ''
           }`}
